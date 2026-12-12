@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventHub - Ideas to Impact</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fc;color:#20243a}
+header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;box-shadow:0 2px 10px #0001}
+.logo{font-size:25px;font-weight:bold;color:#5858df}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;background:#5858df;color:white;font-weight:bold}
+nav button{background:#eee;color:#333}
+nav button:hover,button:hover{opacity:.85}
+main{max-width:1100px;margin:auto;padding:25px}
+.hero{background:linear-gradient(120deg,#34348c,#7777ee);color:white;padding:55px 35px;border-radius:18px}
+.hero h1{font-size:42px;margin:12px 0}
+.hero p{max-width:650px;line-height:1.7}
+section{margin-top:25px}
+.hidden{display:none}
+h2{color:#282957}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:20px 0}
+.card,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 15px #0000000b}
+.card h3{color:#4141a4}
+.card p,.muted{color:#697086;line-height:1.6}
+.tag{background:#ededff;color:#5555bb;padding:5px 9px;border-radius:20px;font-size:12px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;font:inherit}
+textarea{min-height:90px}
+.full{grid-column:1/-1}
+.notice{background:#fff6d9;padding:14px;border-radius:9px;margin:18px 0;color:#67551b;line-height:1.5}
+footer{text-align:center;padding:25px;color:#777}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+.tablewrap{overflow:auto}
+@media(max-width:600px){header{gap:15px}.hero h1{font-size:32px}main{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ EventHub</div>
+<nav>
+<button onclick="show('home')">Events</button>
+<button onclick="show('ideas')">Share Ideas</button>
+<button onclick="show('learn')">Learn & Grow</button>
+<button onclick="show('projects')">Projects</button>
+<button onclick="show('my')">My Activity</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
+</header>
+
+<main>
+
+<section id="home">
+<div class="hero">
+<p>IDEAS TO IMPACT · INCLUSIVE PARTICIPATION</p>
+<h1>Your idea matters.<br>Your skills can grow.</h1>
+<p>Have an idea but don't know how to code? No problem! Share your idea, find learners, learn new skills and participate in events.</p>
+<button onclick="show('ideas')">Share Your Idea</button>
+<button onclick="show('learn')">Start Learning</button>
+</div>
+
+<h2>Upcoming Events</h2>
+<div id="events" class="grid"></div>
+
+<div class="panel">
+<h2>How EventHub Works</h2>
+<div class="grid">
+<div><h3>💡 Share Ideas</h3><p>Anyone can submit an idea without coding knowledge.</p></div>
+<div><h3>🤝 Find Teammates</h3><p>Connect with learners who can help build projects.</p></div>
+<div><h3>🎓 Learn Skills</h3><p>Learn coding, design and project development.</p></div>
+<div><h3>🚀 Participate</h3><p>Showcase your projects in events and competitions.</p></div>
+</div>
+</div>
+</section>
+
+<section id="ideas" class="hidden">
+<h2>Share Your Idea 💡</h2>
+<p class="muted">You don't need coding skills. Just tell us your idea!</p>
+<div class="panel">
+<form id="ideaForm">
+<div><label>Your Name</label><input name="name" required></div>
+<div><label>Idea Title</label><input name="title" required></div>
+<div class="full"><label>Problem You Want to Solve</label><textarea name="problem" required></textarea></div>
+<div class="full"><label>Your Solution / Idea</label><textarea name="solution" required></textarea></div>
+<div><label>What Help Do You Need?</label>
+<select name="need"><option>Technical Teammate</option><option>Coding Lessons</option><option>Design Help</option><option>Project Team</option></select></div>
+<div><label>Email (Optional)</label><input name="email" type="email"></div>
+<div class="full"><label><input type="checkbox" name="public" checked style="width:auto"> Allow my idea to appear publicly</label></div>
+<div class="full"><button>Submit Idea</button></div>
+</form>
+</div>
+<h2>Community Ideas</h2>
+<div id="ideaList" class="grid"></div>
+</section>
+
+<section id="learn" class="hidden">
+<h2>Learn & Grow 🎓</h2>
+<p class="muted">Learn skills and become confident enough to build projects.</p>
+<div class="panel">
+<h3>Request Learning Support</h3>
+<form id="learnForm">
+<div><label>Name</label><input name="name" required></div>
+<div><label>Email</label><input name="email" type="email" required></div>
+<div><label>Choose a Skill</label>
+<select name="skill"><option>HTML & CSS</option><option>JavaScript</option><option>Python</option><option>UI/UX Design</option><option>Project Planning</option></select></div>
+<div><label>Learning Format</label><select name="format"><option>Online</option><option>In Person</option><option>Either</option></select></div>
+<div class="full"><label>What do you want to build?</label><textarea name="goal"></textarea></div>
+<div class="full"><button>Request Learning Support</button></div>
+</form>
+</div>
+
+<div class="grid">
+<div class="card"><h3>Learn</h3><p>Beginner-friendly classes to understand new skills.</p></div>
+<div class="card"><h3>Build</h3><p>Practice your skills by creating real projects.</p></div>
+<div class="card"><h3>Teach</h3><p>Experienced learners can apply to become mentors.</p></div>
+</div>
+
+<div class="notice">Mentors can propose a fee for their teaching sessions. Earnings are not guaranteed. This demo does not process payments.</div>
+
+<div class="panel">
+<h3>Apply to Become a Mentor</h3>
+<form id="mentorForm">
+<div><label>Name</label><input name="name" required></div>
+<div><label>Email</label><input name="email" type="email" required></div>
+<div><label>Skill You Can Teach</label><input name="skill" required></div>
+<div><label>Your Experience</label><input name="experience" required></div>
+<div><label>Proposed Fee (Optional)</label><input name="fee" type="number" min="0"></div>
+<div class="full"><button>Apply as Mentor</button></div>
+</form>
+</div>
+</section>
+
+<section id="projects" class="hidden">
+<h2>Project Showcase 🚀</h2>
+<div class="panel">
+<form id="projectForm">
+<div><label>Project Name</label><input name="title" required></div>
+<div><label>Creator / Team</label><input name="creator" required></div>
+<div class="full"><label>Project Description</label><textarea name="description" required></textarea></div>
+<div class="full"><label>Project Link (Optional)</label><input name="url" type="url" placeholder="https://..."></div>
+<div class="full"><button>Publish Project</button></div>
+</form>
+</div>
+<div id="projectList" class="grid"></div>
+</section>
+
+<section id="my" class="hidden">
+<h2>My Event Registrations</h2>
+<div class="panel">
+<label>Enter Your Registration Email</label>
+<input id="lookupEmail" type="email">
+<br><br>
+<button onclick="myActivity()">Find My Registrations</button>
+<div id="myResults"></div>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<h2>Organiser Dashboard</h2>
+<div class="notice">Demo dashboard: this prototype does not have secure admin login or a shared online database.</div>
+<div class="panel">
+<h3>Create a New Event</h3>
+<form id="eventForm">
+<div><label>Event Name</label><input name="title" required></div>
+<div><label>Category</label><select name="category"><option>Technology</option><option>Workshop</option><option>Competition</option><option>Community</option></select></div>
+<div><label>Date</label><input name="date" type="date" required></div>
+<div><label>Time</label><input name="time" type="time" required></div>
+<div><label>Venue</label><input name="venue" required></div>
+<div><label>Available Seats</label><input name="seats" type="number" min="1" required></div>
+<div class="full"><label>Description</label><textarea name="description" required></textarea></div>
+<div class="full"><button>Publish Event</button></div>
+</form>
+</div>
+<div class="panel">
+<h3>Registrations</h3>
+<div id="adminRegs"></div>
+</div>
+</section>
+
+</main>
+<footer>EventHub · Learn. Build. Participate. Grow.</footer>
+
+<script>
+const initialEvents=[
+{id:1,title:"Campus Tech Summit",category:"Technology",date:"2026-12-20",time:"10:00",venue:"Main Auditorium",seats:120,description:"Explore technology and innovation."},
+{id:2,title:"Beginner Web Workshop",category:"Workshop",date:"2026-12-22",time:"11:00",venue:"Computer Lab",seats:45,description:"Learn to build your first website."},
+{id:3,title:"24-Hour Buildathon",category:"Competition",date:"2027-01-05",time:"09:00",venue:"Innovation Centre",seats:80,description:"Build a project with a team."}
+];
+
+function load(key,defaultValue){
+try{return JSON.parse(localStorage.getItem(key))||defaultValue}
+catch{return defaultValue}
+}
+
+let events=load("events",initialEvents);
+let registrations=load("registrations",[]);
+let ideas=load("ideas",[]);
+let learners=load("learners",[]);
+let mentors=load("mentors",[]);
+let projects=load("projects",[]);
+
+function save(){
+localStorage.setItem("events",JSON.stringify(events));
+localStorage.setItem("registrations",JSON.stringify(registrations));
+localStorage.setItem("ideas",JSON.stringify(ideas));
+localStorage.setItem("learners",JSON.stringify(learners));
+localStorage.setItem("mentors",JSON.stringify(mentors));
+localStorage.setItem("projects",JSON.stringify(projects));
+}
+
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="home")renderEvents();
+if(id==="ideas")renderIdeas();
+if(id==="projects")renderProjects();
+if(id==="admin")renderAdmin();
+window.scrollTo(0,0);
+}
+
+function renderEvents(){
+document.getElementById("events").innerHTML=events.map(e=>`
+<div class="card">
+<span class="tag">${safe(e.category)}</span>
+<h3>${safe(e.title)}</h3>
+<p>📅 ${safe(e.date)} · ${safe(e.time)}</p>
+<p>📍 ${safe(e.venue)}</p>
+<p>${safe(e.description)}</p>
+<p>${Math.max(0,e.seats-registrations.filter(r=>r.eventId===e.id&&r.status==="Confirmed").length)} seats available</p>
+<button onclick="registerEvent(${e.id})">Register Now</button>
+</div>`).join("")||"No events available";
+}
+
+function registerEvent(id){
+let e=events.find(x=>x.id===id);
+let name=prompt("Enter your name");
+if(!name)return;
+let email=prompt("Enter your email");
+if(!email)return;
+if(registrations.some(r=>r.eventId===id&&r.email.toLowerCase()===email.toLowerCase()&&r.status==="Confirmed")){
+alert("You are already registered!");
+return;
+}
+let count=registrations.filter(r=>r.eventId===id&&r.status==="Confirmed").length;
+if(count>=e.seats){alert("Event is full");return;}
+registrations.push({id:Date.now(),eventId:id,name,email,status:"Confirmed"});
+save();renderEvents();alert("Registration successful!");
+}
+
+document.getElementById("ideaForm").onsubmit=function(e){
+e.preventDefault();
+let d=Object.fromEntries(new FormData(this));
+d.public=this.elements.public.checked;
+ideas.unshift(d);save();this.reset();renderIdeas();alert("Idea submitted!");
+};
+
+function renderIdeas(){
+let list=ideas.filter(x=>x.public);
+document.getElementById("ideaList").innerHTML=list.map(x=>`
+<div class="card"><span class="tag">Community Idea</span>
+<h3>${safe(x.title)}</h3><p><b>Problem:</b> ${safe(x.problem)}</p>
+<p><b>Solution:</b> ${safe(x.solution)}</p>
+<p>Shared by ${safe(x.name)}</p>
+<p>Needs: ${safe(x.need)}</p></div>`).join("")||"No ideas shared yet.";
+}
+
+document.getElementById("learnForm").onsubmit=function(e){
+e.preventDefault();learners.push(Object.fromEntries(new FormData(this)));
+save();this.reset();alert("Learning request submitted!");
+};
+
+document.getElementById("mentorForm").onsubmit=function(e){
+e.preventDefault();mentors.push(Object.fromEntries(new FormData(this)));
+save();this.reset();alert("Mentor application submitted!");
+};
+
+document.getElementById("projectForm").onsubmit=function(e){
+e.preventDefault();let d=Object.fromEntries(new FormData(this));
+projects.unshift(d);save();this.reset();renderProjects();alert("Project published!");
+};
+
+function renderProjects(){
+document.getElementById("projectList").innerHTML=projects.map(p=>`
+<div class="card"><h3>${safe(p.title)}</h3>
+<p>${safe(p.description)}</p><p>By ${safe(p.creator)}</p>
+${p.url?`<a href="${safe(p.url)}" target="_blank" rel="noopener">View Project</a>`:""}</div>`).join("")||"No projects yet.";
+}
+
+function myActivity(){
+let email=document.getElementById("lookupEmail").value.trim().toLowerCase();
+let list=registrations.filter(r=>r.email.toLowerCase()===email);
+document.getElementById("myResults").innerHTML=list.length?
+`<div class="tablewrap"><table><tr><th>Event</th><th>Status</th></tr>
+${list.map(r=>`<tr><td>${safe(events.find(e=>e.id===r.eventId)?.title||"Event")}</td><td>${safe(r.status)}</td></tr>`).join("")}</table></div>`:"No registrations found.";
+}
+
+document.getElementById("eventForm").onsubmit=function(e){
+e.preventDefault();let d=Object.fromEntries(new FormData(this));
+d.id=Date.now();d.seats=Number(d.seats);
+events.unshift(d);save();this.reset();renderAdmin();renderEvents();alert("Event published!");
+};
+
+function renderAdmin(){
+document.getElementById("adminRegs").innerHTML=registrations.map(r=>`
+<p>${safe(r.name)} · ${safe(r.email)} · ${safe(events.find(e=>e.id===r.eventId)?.title||"Event")} · ${safe(r.status)}</p>`).join("")||"No registrations yet.";
+}
+
+save();
+renderEvents();
+renderIdeas();
+renderProjects();
+</script>
+</body>
+</html>
